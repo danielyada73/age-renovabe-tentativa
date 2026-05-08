@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-primary: #141414;
+  --color-brand-background: #ffffff;
+  --color-brand-foreground: #000000;
+  --color-brand-accent: #FF4289;
+  --color-brand-border: #eeeeee;
+  --color-brand-success: #117700;
+  --color-brand-star: #FFB74A;
+  --color-brand-gold: #FFB74A;
+
+  --radius-cards: 20px;
+  --radius-pills: 3rem;
+  --radius-buttons: 8px;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-background text-brand-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply w-full max-w-[1440px] mx-auto px-4 lg:px-12;
+  }
+
+  .btn-primary {
+    @apply bg-brand-primary text-white font-black py-4 px-8 uppercase tracking-widest transition-all hover:brightness-110 active:scale-[0.98] flex items-center justify-center rounded-buttons;
+  }
+
+  .product-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.product-main-swiper .swiper-button-next,
+.product-main-swiper .swiper-button-prev {
+  @apply text-[#141414] bg-white/80 w-10 h-10 rounded-full after:text-[10px] font-bold border border-gray-100 shadow-sm backdrop-blur-sm;
+}
+
+/* Custom Swiper styles if needed */
+.swiper-button-next, .swiper-button-prev {
+  color: #141414 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #141414 !important;
+}
